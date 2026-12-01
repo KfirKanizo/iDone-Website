@@ -74,7 +74,7 @@ const en: AppPolicy = {
     { p: 'Coin packs and removing the ads are bought through Google Play. Google handles the payment. We do not receive your name, your card or any other payment detail; the game only learns from Google Play that a purchase was made, so it can give you what you bought.' },
 
     { h: 'Children' },
-    { p: 'Room Rush is for adults aged 18 and over. It is not directed at children, and we do not knowingly collect information from children.' },
+    { p: 'Room Rush is for players aged 13 and over. It is not directed at children under 13, and we do not knowingly collect information from children under 13.' },
 
     { h: 'Who receives information' },
     { p: 'We do not sell information and we do not receive any ourselves. The only party that receives information because of the game is Google, as described under "Ads" and "Purchases".' },
@@ -143,7 +143,7 @@ const he: AppPolicy = {
     { p: 'חבילות מטבעות והסרת הפרסומות נרכשות דרך Google Play, ו-Google מטפלת בתשלום. אנחנו לא מקבלים את שמכם, את פרטי הכרטיס או כל פרט תשלום אחר. המשחק רק מקבל מ-Google Play אישור שרכישה בוצעה, כדי לתת לכם את מה שקניתם.' },
 
     { h: 'ילדים' },
-    { p: 'המשחק Room Rush מיועד למבוגרים מגיל 18 ומעלה. הוא אינו מכוון לילדים, ואנחנו לא אוספים ביודעין מידע מילדים.' },
+    { p: 'המשחק Room Rush מיועד לגילאי 13 ומעלה. הוא אינו מכוון לילדים מתחת לגיל 13, ואנחנו לא אוספים ביודעין מידע מילדים מתחת לגיל 13.' },
 
     { h: 'מי מקבל מידע' },
     { p: 'אנחנו לא מוכרים מידע, וגם לא מקבלים מידע בעצמנו. הגורם היחיד שמקבל מידע בגלל המשחק הוא Google, כמתואר בסעיפים "פרסומות" ו"רכישות".' },
