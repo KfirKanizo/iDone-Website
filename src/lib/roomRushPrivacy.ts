@@ -39,8 +39,9 @@ const en: AppPolicy = {
     { h: 'In short' },
     { ul: [
       'The camera picture is used on your phone only, to see how you move. It is never saved and never sent anywhere.',
-      'We have no accounts and no server of our own. Your progress stays on your phone.',
-      "The game shows ads from Google. Google's ad software collects some information from your phone to show and measure ads. This is the only information that leaves your phone because of the game.",
+      'The game has no accounts. Your progress stays on your phone.',
+      "The game shows ads from Google. Google's ad software collects some information from your phone to show and measure ads.",
+      "The game sends anonymous usage statistics, such as that a workout was played and how it went, to help us improve it. You can switch this off in the game's settings.",
       'Purchases are made through Google Play. We never see your payment details.',
     ] },
 
@@ -70,6 +71,11 @@ const en: AppPolicy = {
     { p: "In countries where the law asks for it, such as those of the European Economic Area and the United Kingdom, the game asks for your choice about personalised ads before any ad is shown, and you can change that choice later in the game's settings." },
     { p: "On any phone you can reset or delete your advertising ID, and switch off personalised ads, in the phone's settings under Google, Ads." },
 
+    { h: 'Usage statistics' },
+    { p: "To learn how the game is played and where it fails, the game sends anonymous events to PostHog, an analytics service that works for us. An event says, for example, that the game was opened, that a workout started or ended, which program, level and world were played, how many obstacles of each kind were passed or missed, how smoothly the game ran, or that a setting was changed. With each event go the model of the phone, its Android version, the game's version, and a random number made on your phone, which tells one installation from another and does not say who you are. If the game's code fails, a report of the error is sent in the same way. PostHog also sees the IP address the events come from, from which a country and a city can be estimated." },
+    { p: 'These events never hold the camera picture, the positions of your body, your weight, your name or your advertising ID.' },
+    { p: 'You can switch the statistics off at any time: Settings, Privacy, "Anonymous usage data". Nothing is sent while it is off.' },
+
     { h: 'Purchases' },
     { p: 'Coin packs and removing the ads are bought through Google Play. Google handles the payment. We do not receive your name, your card or any other payment detail; the game only learns from Google Play that a purchase was made, so it can give you what you bought.' },
 
@@ -77,13 +83,14 @@ const en: AppPolicy = {
     { p: 'Room Rush is for players aged 13 and over. It is not directed at children under 13, and we do not knowingly collect information from children under 13.' },
 
     { h: 'Who receives information' },
-    { p: 'We do not sell information and we do not receive any ourselves. The only party that receives information because of the game is Google, as described under "Ads" and "Purchases".' },
+    { p: 'We do not sell information. Two parties receive information because of the game: Google, as described under "Ads" and "Purchases", and PostHog, which keeps the anonymous usage statistics for us, as described under "Usage statistics".' },
 
     { h: 'Your choices' },
     { ul: [
       "Refuse or withdraw the camera permission in your phone's settings.",
       "Do not enter your weight, or change it at any time in the game's settings.",
       "Reset or delete your advertising ID in your phone's settings.",
+      "Switch the anonymous usage statistics off in the game's settings, under Privacy.",
       'Delete everything the game keeps by clearing its data or removing it.',
     ] },
 
@@ -108,8 +115,9 @@ const he: AppPolicy = {
     { h: 'בקצרה' },
     { ul: [
       'התמונה מהמצלמה משמשת רק בטלפון שלכם, כדי לראות איך אתם זזים. היא לא נשמרת ולא נשלחת לשום מקום.',
-      'אין במשחק חשבונות ואין לנו שרת משלנו. ההתקדמות שלכם נשארת בטלפון.',
-      'המשחק מציג פרסומות של Google. תוכנת הפרסומות של Google אוספת מידע מסוים מהטלפון כדי להציג ולמדוד פרסומות. זה המידע היחיד שיוצא מהטלפון בגלל המשחק.',
+      'אין במשחק חשבונות. ההתקדמות שלכם נשארת בטלפון.',
+      'המשחק מציג פרסומות של Google. תוכנת הפרסומות של Google אוספת מידע מסוים מהטלפון כדי להציג ולמדוד פרסומות.',
+      'המשחק שולח נתוני שימוש אנונימיים, למשל שאימון שוחק ואיך הוא עבר, כדי שנוכל לשפר אותו. אפשר לכבות את זה בהגדרות המשחק.',
       'רכישות נעשות דרך Google Play. אנחנו לא רואים את פרטי התשלום שלכם.',
     ] },
 
@@ -139,6 +147,11 @@ const he: AppPolicy = {
     { p: 'במדינות שבהן החוק דורש זאת, כמו מדינות האזור הכלכלי האירופי ובריטניה, המשחק מבקש את בחירתכם לגבי פרסומות מותאמות אישית לפני שמוצגת פרסומת כלשהי, ואפשר לשנות את הבחירה אחר כך בהגדרות המשחק.' },
     { p: 'בכל טלפון אפשר לאפס או למחוק את מזהה הפרסום, ולכבות פרסומות מותאמות אישית, בהגדרות הטלפון תחת Google, מודעות.' },
 
+    { h: 'נתוני שימוש' },
+    { p: 'כדי להבין איך משחקים במשחק ואיפה הוא נכשל, המשחק שולח אירועים אנונימיים ל-PostHog, שירות אנליטיקה שעובד עבורנו. אירוע אומר, למשל, שהמשחק נפתח, שאימון התחיל או הסתיים, באיזו תוכנית, רמה ועולם שיחקו, כמה מכשולים מכל סוג עברו או התפספסו, כמה חלק המשחק רץ, או שהגדרה שונתה. עם כל אירוע נשלחים דגם הטלפון, גרסת האנדרואיד, גרסת המשחק, ומספר אקראי שנוצר בטלפון שלכם, שמבדיל בין התקנה להתקנה ואינו אומר מי אתם. אם קוד המשחק נכשל, נשלח באותה דרך דיווח על השגיאה. בנוסף, שירות PostHog רואה את כתובת ה-IP שממנה מגיעים האירועים, וממנה אפשר להעריך מדינה ועיר.' },
+    { p: 'האירועים האלה אף פעם לא כוללים את התמונה מהמצלמה, את תנוחת הגוף, את המשקל, את השם או את מזהה הפרסום שלכם.' },
+    { p: 'אפשר לכבות את נתוני השימוש בכל רגע: הגדרות, פרטיות, "נתוני שימוש אנונימיים". כשזה כבוי, שום דבר לא נשלח.' },
+
     { h: 'רכישות' },
     { p: 'חבילות מטבעות והסרת הפרסומות נרכשות דרך Google Play, ו-Google מטפלת בתשלום. אנחנו לא מקבלים את שמכם, את פרטי הכרטיס או כל פרט תשלום אחר. המשחק רק מקבל מ-Google Play אישור שרכישה בוצעה, כדי לתת לכם את מה שקניתם.' },
 
@@ -146,13 +159,14 @@ const he: AppPolicy = {
     { p: 'המשחק Room Rush מיועד לגילאי 13 ומעלה. הוא אינו מכוון לילדים מתחת לגיל 13, ואנחנו לא אוספים ביודעין מידע מילדים מתחת לגיל 13.' },
 
     { h: 'מי מקבל מידע' },
-    { p: 'אנחנו לא מוכרים מידע, וגם לא מקבלים מידע בעצמנו. הגורם היחיד שמקבל מידע בגלל המשחק הוא Google, כמתואר בסעיפים "פרסומות" ו"רכישות".' },
+    { p: 'אנחנו לא מוכרים מידע. שני גורמים מקבלים מידע בגלל המשחק: Google, כמתואר בסעיפים "פרסומות" ו"רכישות", ו-PostHog, ששומר עבורנו את נתוני השימוש האנונימיים, כמתואר בסעיף "נתוני שימוש".' },
 
     { h: 'הבחירות שלכם' },
     { ul: [
       'לסרב להרשאת המצלמה או לבטל אותה בהגדרות הטלפון.',
       'לא להזין משקל, או לשנות אותו בכל רגע בהגדרות המשחק.',
       'לאפס או למחוק את מזהה הפרסום בהגדרות הטלפון.',
+      'לכבות את נתוני השימוש האנונימיים בהגדרות המשחק, תחת פרטיות.',
       'למחוק את כל מה שהמשחק שומר, על ידי מחיקת הנתונים שלו או הסרתו.',
     ] },
 
