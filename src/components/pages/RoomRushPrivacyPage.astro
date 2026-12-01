@@ -1,0 +1,28 @@
+---
+import Base from '@/layouts/Base.astro';
+import { type Locale } from '@/i18n';
+import { ROOM_RUSH_PRIVACY } from '@/lib/roomRushPrivacy';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const policy = ROOM_RUSH_PRIVACY[locale];
+---
+<Base locale={locale} title={policy.title} description={policy.description} path="/room-rush/privacy" noindex={false}>
+  <section class="section">
+    <div class="container-narrow prose">
+      <h1 class="t-4">{policy.h1}</h1>
+      <p class="updated">{policy.updatedLabel}: <time datetime={policy.updatedIso}>{policy.updatedText}</time></p>
+      {policy.blocks.map((b) => (
+        'h' in b ? <h2 class="t-2">{b.h}</h2>
+        : 'ul' in b ? <ul>{b.ul.map((li) => <li>{li}</li>)}</ul>
+        : <p set:html={b.p} />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* same rhythm as the site's own legal pages (LegalPage.astro) */
+  .prose h2 { font-size: var(--site-step-2); margin-block-start: var(--site-space-8); }
+  .prose ul { display: grid; gap: var(--site-space-2, 0.5rem); padding-inline-start: 1.25em; margin: 0; }
+  .updated { color: var(--idone-muted); }
+</style>
