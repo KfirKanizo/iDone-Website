@@ -328,7 +328,18 @@ html[data-motion="reduced"] .reel .progress{animation:none!important}
 }
 .media{position:relative;aspect-ratio:16/10;border-radius:var(--radius-md);overflow:hidden;color:var(--muted)}
 .media .art{width:100%;height:100%;padding:8%;transition:scale var(--dur-slow) var(--ease-out)}
-a.work-card:hover .media .art{scale:1.03}
+a.work-card:hover .media .art,a.work-card:hover .media .logo-art{scale:1.03}
+/* the product cards show the apps' own logos instead of a drawing */
+.media-logo{--midda-m:#2F3A2E}
+:root[data-theme="dark"] .media-logo{--midda-m:#ECE8E0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .media-logo{--midda-m:#ECE8E0}}
+.media-dark{background:#000}
+.logo-art{position:absolute;inset:0;margin:auto;transition:scale var(--dur-slow) var(--ease-out)}
+.logo-midda{height:42%;width:auto;aspect-ratio:90/83.778}
+.logo-midda .roof{fill:#B4593A}
+.logo-midda .m{fill:var(--midda-m)}
+.logo-icon{height:62%;width:auto;aspect-ratio:1;border-radius:22%}
+.logo-fill{width:100%;height:100%;object-fit:cover}
 a.work-card:hover .link-arrow>span:first-child{text-decoration:underline;text-underline-offset:.25em}
 .link-arrow .arrow.arrow-ext,[dir=rtl] .link-arrow .arrow.arrow-ext{transform:none}
 a.work-card:hover .arrow-ext,[dir=rtl] a.work-card:hover .arrow-ext,[dir=rtl] .link-arrow:hover .arrow.arrow-ext{translate:.15rem -.15rem}
