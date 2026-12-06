@@ -68,6 +68,4 @@ gallery:
     alt: "The editor after the fix: sizes match the plan and the net area updates"
     width: 1440
     height: 1200
-tbd:
-  - "Number of registered users or projects created"
 ---

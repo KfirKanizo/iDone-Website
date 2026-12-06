@@ -21,7 +21,7 @@ const serviceName = { web: t.nav.web, video: t.nav.video, automation: t.nav.auto
     ) : d.media.type === 'flow' && d.flow ? (
       <FlowDiagram nodes={d.flow} compact class="flow-media" />
     ) : (
-      <div class="placeholder"><span class="mono">{d.services.map((s) => serviceName[s]).join(' · ')}</span><span class="tbd">[TBD: media]</span></div>
+      <div class="placeholder"><span class="mono">{d.services.map((s) => serviceName[s]).join(' · ')}</span></div>
     )}
   </a>
   <div class="body">

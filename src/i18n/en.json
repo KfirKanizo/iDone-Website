@@ -311,7 +311,7 @@
     "accessibility": [
       "We want everyone to be able to use this site. It was built to meet WCAG 2.2 level AA: semantic HTML, full keyboard navigation, visible focus, sufficient contrast, text alternatives, and a control to reduce motion. Animations respect the system's reduced-motion setting.",
       "If you run into anything that doesn't work for you, tell us and we will fix it: support@idone.co.il or +972-52-888-8182.",
-      "Accessibility coordinator: [TBD: name]. Last reviewed: [TBD: date]."
+      "Accessibility coordinator: Kfir Kanizo, support@idone.co.il, 052-8888182. This statement was last updated on 6 December 2026."
     ],
     "privacyTitle": "Privacy policy · iDone Technologies",
     "privacyH1": "Privacy policy",
@@ -327,16 +327,16 @@
       "## Do you have to give us this information",
       "You're not legally required to. Without your name and contact details we can't get back to you or handle your inquiry.",
       "## Who it is shared with",
-      "We don't sell information. It is stored and processed by providers who work for us: Airtable (client management), n8n (automation, on our own server), Google (Gmail, Drive and Docs), GreenAPI (sending WhatsApp messages), Cal.com (booking meetings), short.io (shortening links in messages), and our invoicing system [TBD: invoicing system].",
-      "Some of these providers store information outside Israel, including Airtable, Google, GreenAPI and the n8n server. Access to the information is limited to our team.",
+      "We don't sell information. It is stored and processed by providers who work for us: Airtable (client management), n8n (automation, on our own server), Google (Gmail, Drive and Docs), GreenAPI (sending WhatsApp messages), Cal.com (booking meetings), short.io (shortening links in messages) and Anthropic (the AI model that answers in the site chat).",
+      "Some of these providers store information outside Israel, including Airtable, Google, GreenAPI, Anthropic and the n8n server. Access to the information is limited to our team.",
       "## How long we keep it",
       "Information is deleted one year after your last activity with us (an inquiry, a message or work together). Two exceptions: if you asked us not to send you messages, we keep a hash of your email or phone (a one-way fingerprint your details can't be recovered from) so your request keeps applying. And accounting documents are kept for as long as tax law requires.",
       "## Your rights",
       "You can ask to see your information, correct it, delete it or stop receiving marketing from us. Write to support@idone.co.il. We'll reply within a week, usually within one business day. To protect you, we may ask to confirm the request came from you.",
       "You can also change your email preferences through the link in every email from us.",
       "## This website",
-      "The site stores your language, display and motion preferences in your browser, and during your visit also the campaign details or referral code you arrived with, so they can be attached to your inquiry. There are no advertising trackers. [TBD: analytics tool, if any].",
-      "Last updated: 29 October 2026."
+      "The site stores your language, display and motion preferences in your browser, and during your visit also the campaign details or referral code you arrived with, so they can be attached to your inquiry. There are no advertising trackers and no analytics tools.",
+      "Last updated: 6 December 2026."
     ]
   },
   "prefs": {

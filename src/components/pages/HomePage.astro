@@ -36,7 +36,7 @@ const org = {
   image: ogImageAbs,
   description: t.home.description,
   sameAs: [SITE.social.facebook, SITE.social.instagram].filter(Boolean),
-  address: { '@type': 'PostalAddress', addressLocality: SITE.address.locality, addressCountry: SITE.address.country },
+  address: { '@type': 'PostalAddress', addressCountry: SITE.address.country },
   areaServed: ['IL', 'Worldwide'],
   availableLanguage: ['he', 'en'],
   knowsAbout: ['Web development', 'Mobile apps', 'Video production', 'Business automation', 'CRM integration', 'Chatbots'],
@@ -46,7 +46,13 @@ const org = {
 const config = {
   formEndpoint: SITE.formEndpoint,
   privacyVersion: SITE.privacyVersion,
-  media: { midda: '/work/midda/under-20-min.mp4', boostcoach: `/work/boostcoach/promo-${locale}.mp4` },
+  media: {
+    midda: '/work/midda/under-20-min.mp4',
+    boostcoach: `/work/boostcoach/promo-${locale}.mp4`,
+    roomrush: '/work/room-rush/promo-en.mp4',
+    'midda-plan': '/work/midda/plan-to-3d.mp4',
+    'midda-check': '/work/midda/plan-check.mp4',
+  },
 };
 
 /* ---- server-side i18n: same rules as applyI18n() in home.js ---- */
