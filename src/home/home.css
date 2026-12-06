@@ -266,22 +266,24 @@ html.intro-running .hero-copy>*{opacity:.55;translate:0 10px;transition:none}
 .reel{flex:none;scroll-snap-align:start;display:grid;gap:.75rem;align-content:start}
 .frame{position:relative;aspect-ratio:9/16;width:clamp(200px,22vw,300px);border-radius:1.25rem;overflow:hidden;background:#16243A;color:#A3ADBD}
 .is-pinned .frame{width:clamp(170px,min(22vw,calc((100vh - 230px)*.5625)),300px)}
-.frame .art{position:absolute;inset:0;width:100%;height:100%;padding:14%}
+.frame .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* hairline edge so a light poster keeps its card shape on a light page */
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .reel.has-video video{opacity:1}
 .frame .progress{position:absolute;inset-inline:0;bottom:0;height:2px;background:#F4F6FA;transform:scaleX(0);transform-origin:0 50%}
 [dir=rtl] .frame .progress{transform-origin:100% 50%}
-.reel.is-playing:not(.has-video) .art{animation:reel-drift 5s var(--ease-in-out) infinite alternate}
 .reel.is-playing:not(.has-video) .progress{animation:reel-progress 10s linear infinite}
-@keyframes reel-drift{from{transform:scale(1)}to{transform:scale(1.08) translateY(-2%)}}
 @keyframes reel-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-html[data-motion="reduced"] .reel .art,html[data-motion="reduced"] .reel .progress{animation:none!important}
-.play-btn{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;color:#F4F6FA;background:rgba(244,246,250,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html[data-motion="reduced"] .reel .progress{animation:none!important}
+.play-btn{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;color:#F4F6FA;background:rgba(11,18,32,.42);box-shadow:inset 0 0 0 1px rgba(244,246,250,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .play-btn .dot-local{position:absolute;inset:0;border-radius:50%;background:var(--accent)}
 .play-btn .ico{position:relative;width:22px;height:22px;grid-area:1/1}
 .play-btn.is-docked,html:not(.dot-live) .play-btn:not(.no-static){color:var(--on-accent)}
-.play-btn .ico-pause,.reel.is-playing .ico-play{display:none}
-.reel.is-playing .ico-pause{display:block}
+/* the header motion toggle hides .ico-play/.ico-pause globally; the reel button keeps its own */
+.reel .play-btn .ico-play{display:block}
+.play-btn .ico-pause,.reel.is-playing .play-btn .ico-play{display:none}
+.reel.is-playing .play-btn .ico-pause{display:block}
 .reel.is-tbd .frame{background:transparent;outline:1px dashed var(--line);outline-offset:-1px;display:grid;place-items:center;color:var(--muted)}
 .tbd{display:inline-flex;align-items:center;gap:.5rem}
 .reel-title{font-weight:500;font-size:var(--step--1)}

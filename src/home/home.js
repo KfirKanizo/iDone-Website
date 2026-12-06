@@ -18,7 +18,7 @@ const ATTRIBUTION = attribution();
 
 const CONFIG = JSON.parse(document.getElementById("home-config")?.textContent || "{}");
 const FORM_ENDPOINT = CONFIG.formEndpoint || "https://n8n.idone.co.il/webhook/website-form-v2";
-/* Reel files per [data-reel]. While empty, a reel shows its drawn poster. */
+/* Reel files per [data-reel]. Each reel shows its poster <img> (rendered on the server) until its video plays. */
 const MEDIA = CONFIG.media || {};
 /* Live sites of our own products: the single source for every [data-site] link. */
 const SITES = { midda: "https://midda.idone.co.il/", boostcoach: "https://fit.idone.co.il/#/landing" };
