@@ -54,6 +54,15 @@ const config = {
     'midda-check': '/work/midda/plan-check.mp4',
   },
 };
+/* The still frame each reel shows before it plays, keyed like config.media. Rendered into the
+   markup as {{poster:key}} (a lazy <img> under the <video>), so it needs no script. */
+const posters: Record<string, string> = {
+  midda: '/work/midda/under-20-min.webp',
+  boostcoach: `/work/boostcoach/promo-${locale}.webp`,
+  roomrush: '/work/room-rush/promo-en.webp',
+  'midda-plan': '/work/midda/plan-to-3d.webp',
+  'midda-check': '/work/midda/plan-check.webp',
+};
 
 /* ---- server-side i18n: same rules as applyI18n() in home.js ---- */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -61,7 +70,11 @@ const tr = (path: string): unknown => path.split('.').reduce<any>((o, k) => (o =
 let html = markup
   .replaceAll('{{base}}', `/${locale}`)
   .replaceAll('{{alt}}', localePath(other, '/'))
-  .replaceAll('{{other}}', other);
+  .replaceAll('{{other}}', other)
+  .replace(/\{\{poster:([\w-]+)\}\}/g, (_m, key: string) => {
+    if (!posters[key]) throw new Error(`home.html: no poster for reel "${key}"`);
+    return posters[key];
+  });
 // text: elements whose content is plain text
 html = html.replace(/<([a-z][a-z0-9]*)(\s(?:[^>]*?\s)?data-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g, (m, tag, attrs, key, _text) => {
   const v = tr(key);
