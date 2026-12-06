@@ -1,9 +1,9 @@
 /* =====================================================================
    Room Rush landing page: motion.
    Markup: src/components/pages/RoomRushLandingPage.astro · copy: src/room-rush/dict.ts
-   Desktop with motion on: Lenis + pinned, scroll-scrubbed scenes (html.rr-pinned).
-   Anything else (narrow screens, touch, reduced motion, low-end devices): the stacked page,
-   with small looping canvases where motion is allowed and still frames where it is not.
+   Motion on, any screen (html.rr-story): the room, the remote, the beat and the finale are pinned
+   and follow the scroll, phones included. Desktop adds Lenis and pins the workout row and the
+   worlds too (html.rr-pinned). Reduced motion or low-end devices: the stacked page, still frames.
    The 3D world (room, track, lanes, skeleton) is never mirrored for Hebrew; only text layout is.
    ===================================================================== */
 import { gsap } from 'gsap';
@@ -11,6 +11,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+/* Phones: the address bar showing and hiding must not re-measure every pin. */
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 type Frame = number[];
 type Pose = { landmarks: number[]; edges: [number, number][]; fps: number; seq: Record<'stand' | 'squat' | 'step' | 'jump', Frame[]> };
@@ -76,9 +78,10 @@ const SPRITE_FEET = 0.83; const SPRITE_BODY = 0.66;
 
 /* ---------- canvas helpers ---------- */
 function fit(canvas: HTMLCanvasElement, maxDpr = 1.5) {
-  const r = canvas.getBoundingClientRect();
+  // Layout size, not getBoundingClientRect: the stage scales the track's wrapper down onto the TV,
+  // and a canvas sized to that scaled box would be stretched and blurred once the dive ends.
   const dpr = Math.min(devicePixelRatio || 1, maxDpr);
-  const w = Math.max(1, Math.round(r.width * dpr)); const h = Math.max(1, Math.round(r.height * dpr));
+  const w = Math.max(1, Math.round(canvas.offsetWidth * dpr)); const h = Math.max(1, Math.round(canvas.offsetHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   return { w, h, dpr };
 }
@@ -122,7 +125,7 @@ class Track {
   resize() { const r = fit(this.canvas); this.w = r.w; this.h = r.h; }
   proj(X: number, z: number) {
     const hor = this.h * 0.44; const s = Z0 / (z + Z0);
-    const half = this.w * 0.46;
+    const half = Math.max(this.w * 0.46, this.h * 0.3); // a phone held upright still gets a wide road
     return { x: this.w * this.cx + X * (half / 1.5) * s, y: hor + (this.h - hor) * s, s, u: (half / 1.5) * s };
   }
   draw(st: TrackState) {
@@ -236,7 +239,7 @@ class Track {
     else if (st.crouch > 0.04) i = meta.squat[0] + Math.round(clamp(st.crouch) * (meta.squat[1] - 1));
     else i = meta.run[0] + (Math.floor(st.travel * 2.6) % meta.run[1] + meta.run[1]) % meta.run[1];
     const [cw, chh] = meta.cell; const sx = (i % meta.columns) * cw; const sy = Math.floor(i / meta.columns) * chh;
-    const h = (1.45 * p.u) / SPRITE_BODY; const w = (h * cw) / chh;
+    const h = ((this.h > this.w ? 1.9 : 1.45) * p.u) / SPRITE_BODY; const w = (h * cw) / chh; // larger on an upright phone
     const lift = st.lift * p.u * 0.9;
     ctx.globalAlpha = st.runner;
     ctx.fillStyle = `rgba(0,0,0,${0.35 / (1 + st.lift * 2)})`; ctx.beginPath(); ctx.ellipse(p.x, p.y, 0.32 * p.u, 0.07 * p.u, 0, 0, Math.PI * 2); ctx.fill();
@@ -351,9 +354,14 @@ function placeDive(world: HTMLElement, wrap: HTMLElement, e: number) {
   const cx = lerp(c0.x, g.vw / 2, e), cy = lerp(c0.y, g.vh / 2, e);
   const tx = cx - sc * g.lc.x, ty = cy - sc * g.lc.y;
   world.style.width = `${g.Ww}px`; world.style.height = `${g.Wh}px`;
+  wrap.style.width = `${g.vw}px`; wrap.style.height = `${g.vh}px`;
   world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`;
-  const rx = tx + sc * g.Ww * TV.x0, ry = ty + sc * g.Wh * TV.y0;
-  wrap.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${(sc * g.tw) / g.vw}, ${(sc * g.th) / g.vh})`;
+  // The track sits on the TV screen, then settles on the viewport by the end of the dive. Following the
+  // screen all the way would stretch it on a phone held upright, where the screen's shape is far wider.
+  const b = inOut(seg(e, 0.8, 1));
+  const rx = lerp(tx + sc * g.Ww * TV.x0, 0, b), ry = lerp(ty + sc * g.Wh * TV.y0, 0, b);
+  const rw = lerp(sc * g.tw, g.vw, b), rh = lerp(sc * g.th, g.vh, b);
+  wrap.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${rw / g.vw}, ${rh / g.vh})`;
 }
 
 function buildRoomSkeleton(svg: SVGSVGElement) {
@@ -412,7 +420,7 @@ function sceneStage(section: HTMLElement) {
   };
   const resize = () => track.resize();
   resize(); addEventListener('resize', resize); cleanups.push(() => removeEventListener('resize', resize));
-  TRIGGERS.stage = ScrollTrigger.create({ trigger: section, pin, start: 'top top', end: '+=520%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
+  TRIGGERS.stage = ScrollTrigger.create({ trigger: section, pin, start: 'top top', end: desktop() ? '+=520%' : '+=420%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
   buildRoomSkeleton(svg);
   gsap.set(beats[0], { opacity: 1, visibility: 'visible' });
   loopWhileVisible(section, (t) => render(t));
@@ -441,7 +449,7 @@ function sceneFinale(section: HTMLElement) {
   };
   const resize = () => track.resize();
   resize(); addEventListener('resize', resize); cleanups.push(() => removeEventListener('resize', resize));
-  TRIGGERS.finale = ScrollTrigger.create({ trigger: section, pin, start: 'top top', end: '+=260%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
+  TRIGGERS.finale = ScrollTrigger.create({ trigger: section, pin, start: 'top top', end: desktop() ? '+=260%' : '+=220%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
   loopWhileVisible(section, (t) => render(t));
   render(0);
 }
@@ -453,7 +461,7 @@ function sceneRemote(section: HTMLElement, pinned: boolean, still: boolean) {
   const lines = [...section.querySelectorAll<HTMLElement>('[data-line]')];
   const chips = [...section.querySelectorAll<HTMLElement>('[data-move]')];
   const track = new Track(canvas);
-  if (pinned) track.cx = 0.5 + 0.17 * textDir();
+  if (pinned && desktop()) track.cx = 0.5 + 0.17 * textDir();
   let p = 0;
   const render = (t: number) => {
     const r = remoteAt(p, t);
@@ -464,7 +472,7 @@ function sceneRemote(section: HTMLElement, pinned: boolean, still: boolean) {
   const resize = () => { track.resize(); render(performance.now() / 1000); };
   resize(); addEventListener('resize', resize); cleanups.push(() => removeEventListener('resize', resize));
   if (pinned) {
-    TRIGGERS.remote = ScrollTrigger.create({ trigger: section, pin: section.querySelector<HTMLElement>('[data-pin]')!, start: 'top top', end: '+=320%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
+    TRIGGERS.remote = ScrollTrigger.create({ trigger: section, pin: section.querySelector<HTMLElement>('[data-pin]')!, start: 'top top', end: desktop() ? '+=320%' : '+=280%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
     loopWhileVisible(section, (t) => render(t));
   } else if (!still) {
     loopWhileVisible(section, (t) => { p = (t / 9) % 1; render(t); });
@@ -519,7 +527,7 @@ function sceneBeat(section: HTMLElement, pinned: boolean, still: boolean) {
   btn.addEventListener('click', onClick); cleanups.push(() => btn.removeEventListener('click', onClick));
   setBtn();
   if (pinned) {
-    TRIGGERS.beat = ScrollTrigger.create({ trigger: section, pin: section.querySelector<HTMLElement>('[data-pin]')!, start: 'top top', end: '+=150%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
+    TRIGGERS.beat = ScrollTrigger.create({ trigger: section, pin: section.querySelector<HTMLElement>('[data-pin]')!, start: 'top top', end: desktop() ? '+=150%' : '+=130%', scrub: 0.5, anticipatePin: 1, onUpdate: (s) => (p = s.progress) });
     loopWhileVisible(section, render);
   } else if (!still) loopWhileVisible(section, render);
   else render(0, 0);
@@ -563,8 +571,8 @@ function scenePrivacy(section: HTMLElement, still: boolean) {
 }
 
 /* ---------- reveals in the stacked page ---------- */
-function reveals() {
-  const els = document.querySelectorAll('.reveal, .rr-beat, .rr-panel, .rr-worlds__shots figure, .rr-runners li');
+function reveals(story: boolean) {
+  const els = document.querySelectorAll(story ? '.reveal, .rr-panel, .rr-worlds__shots figure, .rr-runners li' : '.reveal, .rr-beat, .rr-panel, .rr-worlds__shots figure, .rr-runners li');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
   els.forEach((el) => io.observe(el));
   cleanups.push(() => io.disconnect());
@@ -573,7 +581,9 @@ function reveals() {
 /* ---------- build / rebuild ---------- */
 function build() {
   const still = reducedMotion();
-  const pinned = desktop() && !still;
+  const story = !still;
+  const pinned = desktop() && story;
+  root.classList.toggle('rr-story', story);
   root.classList.toggle('rr-pinned', pinned);
   if (pinned && !lenis) {
     lenis = new Lenis({ smoothWheel: true });
@@ -582,14 +592,14 @@ function build() {
   }
   ctx = gsap.context(() => {
     const q = (s: string) => document.querySelector<HTMLElement>(s)!;
-    if (pinned) sceneStage(q('[data-scene="stage"]'));
-    sceneRemote(q('[data-scene="remote"]'), pinned, still);
-    sceneBeat(q('[data-scene="beat"]'), pinned, still);
+    if (story) sceneStage(q('[data-scene="stage"]'));
+    sceneRemote(q('[data-scene="remote"]'), story, still);
+    sceneBeat(q('[data-scene="beat"]'), story, still);
     if (pinned) { sceneWorkout(q('[data-scene="workout"]')); sceneWorlds(q('[data-scene="worlds"]')); }
     scenePrivacy(q('[data-scene="privacy"]'), still);
-    if (pinned) sceneFinale(q('[data-scene="finale"]'));
+    if (story) sceneFinale(q('[data-scene="finale"]'));
   });
-  if (!pinned && !still) reveals();
+  if (!pinned && !still) reveals(story);
   ScrollTrigger.refresh();
 }
 const lenisRaf = (t: number) => lenis?.raf(t * 1000);
