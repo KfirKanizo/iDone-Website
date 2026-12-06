@@ -24,7 +24,7 @@ export const DICT = {
       nodes: ["טופס באתר", "n8n", "CRM", "וואטסאפ", "חשבונית", "דוח"], link: "עוד על אוטומציה" },
     together: { title: "וכשזה אותו צוות, הכול מתחבר.", sub: "האתר אוסף, הסרטון מביא, האוטומציה סוגרת.", tiles: ["אתר", "וידאו", "אוטומציה"] },
     work: { title: "עבודות נבחרות", sub: "פרויקטים אמיתיים. איפה שעוד אין לנו מספרים, אנחנו אומרים את זה.",
-      visit: { midda: "לאתר מידה", boostcoach: "לאתר BoostCoach", roomrush: "לעמוד הפרויקט" }, newTab: "(נפתח בטאב חדש)", similar: "רוצים משהו דומה?",
+      visit: { midda: "לאתר מידה", boostcoach: "לאתר BoostCoach", roomrush: "לאתר Room Rush" }, newTab: "(נפתח בטאב חדש)", similar: "רוצים משהו דומה?",
       tags: { web: "אתר", video: "וידאו", app: "אפליקציה", automation: "אוטומציה" },
       items: [
         { client: "מידה · מוצר של iDone", title: "מידה", summary: "מתוכנית המכר של הקבלן לדירה בתלת־ממד, במידות אמיתיות" },
@@ -84,7 +84,7 @@ export const DICT = {
       nodes: ["Website form", "n8n", "CRM", "WhatsApp", "Invoice", "Report"], link: "More about automation" },
     together: { title: "One team, one loop.", sub: "The site captures, the video brings them in, the automation closes it.", tiles: ["Site", "Video", "Automation"] },
     work: { title: "Selected work", sub: "Real projects. Where we're still collecting numbers, we say so.",
-      visit: { midda: "Visit Midda", boostcoach: "Visit BoostCoach", roomrush: "See the project" }, newTab: "(opens in a new tab)", similar: "Want something similar?",
+      visit: { midda: "Visit Midda", boostcoach: "Visit BoostCoach", roomrush: "Visit Room Rush" }, newTab: "(opens in a new tab)", similar: "Want something similar?",
       tags: { web: "Web", video: "Video", app: "Web (app)", automation: "Automation" },
       items: [
         { client: "Midda · an iDone product", title: "Midda", summary: "From the contractor's sales plan to a 3D apartment at real size" },
