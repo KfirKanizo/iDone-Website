@@ -71,9 +71,6 @@ const article = { '@context': 'https://schema.org', '@type': 'CreativeWork', nam
         {d.quote && (
           <blockquote class="quote reveal">{d.clientLogo && !d.clientLogo.dark && <img class="quote-logo" src={d.clientLogo.src} alt="" width="56" height="56" />}<p class="t-2">“{d.quote.text}”</p><footer class="muted">{d.quote.who}</footer></blockquote>
         )}
-        {d.tbd.length > 0 && (
-          <aside class="tbd-list reveal" aria-label="TBD"><p class="eyebrow">TBD</p><ul>{d.tbd.map((x) => (<li><span class="tbd">[TBD: {x}]</span></li>))}</ul></aside>
-        )}
       </div>
     </section>
 
@@ -115,7 +112,6 @@ const article = { '@context': 'https://schema.org', '@type': 'CreativeWork', nam
   .results li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.6em; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--idone-accent); }
   .quote { border-inline-start: 2px solid var(--idone-accent); padding-inline-start: var(--site-space-6); display: grid; gap: var(--site-space-3); }
   .quote-logo { inline-size: 56px; block-size: 56px; object-fit: contain; }
-  .tbd-list ul { padding-inline-start: 1em; color: var(--idone-muted); }
   .next { display: grid; gap: var(--site-space-3); }
   .next-link { text-decoration: none; display: inline-flex; gap: 10px; align-items: center; }
   [dir="rtl"] .next-link .arrow { transform: scaleX(-1); }

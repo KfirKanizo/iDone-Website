@@ -20,7 +20,7 @@ tools:
   - "Fireberry"
   - "WhatsApp Business API"
   - "OpenAI API"
-featured: 3
+featured: 4
 media:
   type: "flow"
   ratio: "16 / 9"
@@ -30,7 +30,4 @@ flow:
   - "CRM"
   - "וואטסאפ + מייל"
   - "משימה לנציג"
-tbd:
-  - "שם הלקוח ואישור פרסום"
-  - "נתון אחד אמיתי על זמן התגובה לפני ואחרי"
 ---

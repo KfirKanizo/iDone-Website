@@ -23,13 +23,16 @@ tools:
   - "Remotion"
   - "Kling"
   - "Python"
-featured: 2
+featured: 3
 media:
   type: "video"
   src: "/work/boostcoach/promo-he.mp4"
   poster: "/work/boostcoach/promo-he.webp"
   alt: "ריל של BoostCoach: יום 1 לעומת יום 30 בשכיבות סמיכה"
   ratio: "9 / 16"
+link:
+  href: "https://play.google.com/store/apps/details?id=com.idone.boostcoach"
+  label: "ל־Google Play"
 clientLogo:
   src: "/work/logos/boostcoach.webp"
   dark: true
@@ -40,7 +43,4 @@ gallery:
     alt: "ספריית התרגילים"
   - src: "/work/boostcoach/store-3-he.webp"
     alt: "מפת גוף וסטטיסטיקות"
-tbd:
-  - "מספר הורדות או דירוג בחנות"
-  - "קישור לחנות Google Play"
 ---

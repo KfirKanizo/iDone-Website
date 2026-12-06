@@ -29,6 +29,4 @@ flow:
   - "Airtable"
   - "Dashboard"
   - "Management email"
-tbd:
-  - "Client name and permission to publish"
 ---

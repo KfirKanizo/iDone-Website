@@ -43,8 +43,6 @@ const work = defineCollection({
     /** Client logo (SVG/WebP). `dark: true` means it is artwork on a dark background. */
     clientLogo: z.object({ src: z.string(), dark: z.boolean().default(false) }).optional(),
     quote: z.object({ text: z.string(), who: z.string() }).optional(),
-    /** Open items the owner must supply. Rendered as marked placeholders. */
-    tbd: z.array(z.string()).default([]),
   }),
 });
 

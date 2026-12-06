@@ -31,6 +31,4 @@ flow:
   - "Customer email"
   - "CRM"
   - "Accountant sheet"
-tbd:
-  - "One named client example, on approval"
 ---

@@ -30,6 +30,4 @@ flow:
   - "Drive folder"
   - "PM task"
   - "Kick-off meeting"
-tbd:
-  - "Client name and permission to publish"
 ---

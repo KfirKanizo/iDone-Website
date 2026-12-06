@@ -33,6 +33,4 @@ clientLogo:
 quote:
   text: "Before the chatbot we were collapsing under repeated questions. Since the system went live, customers get fast, relevant, professional replies, and we gain both valuable internal time and happier, more loyal customers."
   who: "Shlomi, CEO, Kav HaMayim"
-tbd:
-  - "Re-confirm permission to publish the quote and the name"
 ---

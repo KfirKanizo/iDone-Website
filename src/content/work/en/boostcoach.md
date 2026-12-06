@@ -23,13 +23,16 @@ tools:
   - "Remotion"
   - "Kling"
   - "Python"
-featured: 2
+featured: 3
 media:
   type: "video"
   src: "/work/boostcoach/promo-en.mp4"
   poster: "/work/boostcoach/promo-en.webp"
   alt: "BoostCoach reel: day 1 versus day 30 of push-ups"
   ratio: "9 / 16"
+link:
+  href: "https://play.google.com/store/apps/details?id=com.idone.boostcoach"
+  label: "On Google Play"
 clientLogo:
   src: "/work/logos/boostcoach.webp"
   dark: true
@@ -40,7 +43,4 @@ gallery:
     alt: "Exercise library"
   - src: "/work/boostcoach/store-3-en.webp"
     alt: "Body map and stats"
-tbd:
-  - "Download count or store rating"
-  - "Google Play link"
 ---

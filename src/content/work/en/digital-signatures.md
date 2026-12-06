@@ -20,7 +20,7 @@ tools:
   - "CRM"
   - "E-signature"
   - "Google Drive"
-featured: 4
+featured: 5
 media:
   type: "flow"
   ratio: "16 / 9"
@@ -35,6 +35,4 @@ clientLogo:
 quote:
   text: "Since we implemented iDone, processes that used to take hours became automatic and fast. Connecting the CRM to the signature system didn't just streamline the work, it created a better customer experience."
   who: "Tzahali, VP Marketing & Sales, AGN Real Estate"
-tbd:
-  - "Re-confirm permission to publish the quote and the name"
 ---

@@ -41,7 +41,7 @@ scripts/qa-flows.mjs        בדיקות אינטראקציה (פתיח, מתג 
 ## עריכת תוכן ותרגומים
 
 - **טקסטים של הממשק:** `src/i18n/he.json` ו-`src/i18n/en.json`. אותו מבנה מפתחות בשתי השפות; TypeScript יתריע אם מפתח חסר באנגלית (העברית היא הסכמה).
-- **פרויקטים:** קובץ לכל שפה ב-`src/content/work/he/<slug>.md` ו-`src/content/work/en/<slug>.md`. אותו `slug` בשתי השפות (זה מה שמחבר את זוג ה-hreflang). שדות: `title, client, year, services[], summary, problem, built[], result[], tools[], featured, media, quote, tbd[]`. `featured: 1..3` מציב בעמוד הבית.
+- **פרויקטים:** קובץ לכל שפה ב-`src/content/work/he/<slug>.md` ו-`src/content/work/en/<slug>.md`. אותו `slug` בשתי השפות (זה מה שמחבר את זוג ה-hreflang). שדות: `title, client, year, services[], summary, problem, built[], result[], tools[], featured, media, videos[], gallery[], link, clientLogo, quote`. `featured: 1..3` מציב בעמוד הבית.
 - **מדיה של פרויקט:** `media.type` יכול להיות `video`, `image`, `flow` (תרשים זרימה בסגנון המותג מתוך `flow: [...]`) או `none`. `gallery` לתמונות נוספות, `clientLogo` ללוגו הלקוח. וידאו ל-`public/work/<slug>/` (MP4 H.264 עד ~2MB לריל, עם פוסטר WebP), ומצביעים אליו מ-`media.src`/`media.poster`.
 - **פרטי קשר, וואטסאפ, רשתות, webhook:** `src/lib/site.ts`. כשממלאים `whatsapp` (פורמט בינלאומי בלי +) כפתור הוואטסאפ מתחיל לעבוד.
 
@@ -103,17 +103,10 @@ python scripts/sheet.py "qa/shots/he-desktop-dark-home-*.png" qa/sheet.jpg 5 384
 - ב-GitHub Pages: הוסיפו `CNAME` ל-`public/`.
 - לאחר העלאה: לבדוק את `https://www.idone.co.il/sitemap-index.xml` ולשלוח ל-Search Console.
 
-## placeholders להשלמה
+## תוכן פתוח
 
-| מקום | מה חסר |
-|---|---|
-| `src/lib/site.ts` | עיר (ל-structured data), LinkedIn אם יש. אימייל/טלפון/וואטסאפ נלקחו מהאתר הקודם (support@idone.co.il, 052-8888182); לוודא שהוואטסאפ על אותו מספר |
-| `src/i18n/*.json` → `legal.accessibility` | שם רכז נגישות, תאריך בדיקה |
-| `src/i18n/*.json` → `legal.privacy` | כלי אנליטיקס (אם יש) |
-| `src/components/scenes/Video.astro` | 3 סרטונים נוספים במקום ה-placeholders: תדמית, פרסומת, סרטון מוצר (קובץ + פוסטר + קישור לפרויקט) |
-| `src/content/work/*/boostcoach.md` | מספר הורדות/דירוג, קישור ל-Google Play |
-| `src/content/work/*/midda.md` | מספר משתמשים רשומים או פרויקטים (הריילס מ-`midda-video-studio/out`, מכווצים ל-720p) |
-| `src/content/work/*/lead-automation.md`, `client-onboarding.md`, `reports-dashboard.md` | שם לקוח ואישור פרסום, נתון אמיתי אחד |
-| `src/content/work/*/digital-signatures.md`, `whatsapp-chatbot.md` | אישור מחודש לציטוטים ולשמות (הועתקו מהאתר הקיים) |
-| `src/content/work/*/idone-noc.md` | צילום מסך אמיתי של הדשבורד (כרגע תרשים זרימה) |
-| `brand/png/og-image.png` | גרסה עברית (אופציונלי) |
+אין באתר placeholders. אם מוסיפים פרויקט או עובדה שעוד חסר בהם מידע, לא מעלים טקסט זמני לאתר: משאירים את הפרט בחוץ עד שיש מקור.
+
+- **Room Rush** (`src/content/work/*/room-rush.md`): כשהמשחק יעלה ל-Google Play ציבורי, להוסיף `link` לדף החנות (`https://play.google.com/store/apps/details?id=il.co.idone.roomrush`). הריל (`public/work/room-rush/promo-en.mp4`) מגיע מ-`room-rush-video-studio/out`, מכווץ ל-720p.
+- **מדיניות פרטיות**: כשתיבחר מערכת חשבוניות או יתווסף כלי אנליטיקס לאתר, להוסיף אותם לרשימת הספקים ב-`legal.privacy`, לעדכן את התאריך ואת `privacyVersion` ב-`src/lib/site.ts`.
+

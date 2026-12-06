@@ -36,6 +36,4 @@ flow:
   - "Email"
   - "Phone call"
   - "Escalation"
-tbd:
-  - "Product or sign-up page link, if any"
 ---

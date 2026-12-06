@@ -1,4 +1,4 @@
-/** Site-wide facts. Placeholders are marked [TBD] and listed in the README. */
+/** Site-wide facts. */
 export const SITE = {
   name: 'iDone Technologies',
   url: 'https://www.idone.co.il',
@@ -11,7 +11,7 @@ export const SITE = {
   /** Chatbot proxy (n8n). POST {messages, locale, page} → {reply}. The Anthropic API key lives only in n8n. */
   chatEndpoint: 'https://n8n.idone.co.il/webhook/site-chat',
   /** Version of the privacy notice next to the forms. Sent with every inquiry; bump when the wording changes. */
-  privacyVersion: '2026-10-29',
+  privacyVersion: '2026-12-06',
   email: 'support@idone.co.il',
   phone: '052-8888182',
   /** International format without "+" or spaces, e.g. 9725XXXXXXXX. Empty = button links to the contact page. */
@@ -22,7 +22,7 @@ export const SITE = {
     linkedin: '',
   },
   /** For ProfessionalService structured data. */
-  address: { locality: '[TBD: city]', country: 'IL' },
+  address: { country: 'IL' },
   founded: '',
 } as const;
 

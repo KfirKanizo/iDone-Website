@@ -19,6 +19,15 @@
       </g>
       <g fill="currentColor"><circle cx="50" cy="34" r="1.8"/><circle cx="35" cy="44" r="1.8"/><circle cx="65" cy="44" r="1.8"/><circle cx="50" cy="52" r="1.8"/><circle cx="37" cy="66" r="1.8"/><circle cx="63" cy="66" r="1.8"/></g>
     </symbol>
+    <symbol id="art-rush" viewBox="0 0 160 100">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <path d="M12 22H148" stroke-opacity=".5"/>
+        <path d="M24 92L72 22M62 92L77 22M98 92L83 22M136 92L88 22"/>
+        <path d="M50 62H110M54 62V72M106 62V72" stroke-width="1.4"/>
+        <path d="M50 66H110" stroke-opacity=".5"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1"><circle cx="80" cy="44" r="3.2"/><circle cx="81" cy="34" r="2.4" stroke-opacity=".7"/><circle cx="81.5" cy="27" r="1.7" stroke-opacity=".5"/></g>
+    </symbol>
     <symbol id="art-flow" viewBox="0 0 160 100">
       <g fill="none" stroke="currentColor" stroke-width="1">
         <rect x="12" y="38" width="36" height="24" rx="3"/><rect x="62" y="38" width="36" height="24" rx="3"/><rect x="112" y="38" width="36" height="24" rx="3"/>
@@ -238,14 +247,44 @@
           </div>
           <p class="reel-title" data-i18n="video.reels.1">BoostCoach — אפליקציית כושר</p>
         </li>
-        <li class="reel is-tbd">
-          <div class="frame"><p class="tbd mono"><span class="dot-slot no-static" data-dot-slot="video" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="video.soon">בקרוב</span></p></div>
+        <li class="reel" data-reel="roomrush">
+          <div class="frame">
+            <svg class="art" aria-hidden="true"><use href="#art-rush"/></svg>
+            <video playsinline muted loop preload="none" aria-label="Room Rush — משחק כושר בתנועה" data-i18n-attr="aria-label:video.reels.2"></video>
+            <span class="progress" aria-hidden="true"></span>
+            <button type="button" class="play-btn dot-slot fit no-static" data-dot-slot="video" data-dot-handoff data-dot-scale="fit" aria-pressed="false" aria-label="נגן ריל">
+              <i class="dot-local"></i>
+              <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <p class="reel-title" data-i18n="video.reels.2">Room Rush — משחק כושר בתנועה</p>
         </li>
-        <li class="reel is-tbd">
-          <div class="frame"><p class="tbd mono"><span class="dot-slot no-static" data-dot-slot="video" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="video.soon">בקרוב</span></p></div>
+        <li class="reel" data-reel="midda-plan">
+          <div class="frame">
+            <svg class="art" aria-hidden="true"><use href="#art-midda"/></svg>
+            <video playsinline muted loop preload="none" aria-label="מידה — מנייר לדירה שהולכים בה" data-i18n-attr="aria-label:video.reels.3"></video>
+            <span class="progress" aria-hidden="true"></span>
+            <button type="button" class="play-btn dot-slot fit no-static" data-dot-slot="video" data-dot-handoff data-dot-scale="fit" aria-pressed="false" aria-label="נגן ריל">
+              <i class="dot-local"></i>
+              <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <p class="reel-title" data-i18n="video.reels.3">מידה — מנייר לדירה שהולכים בה</p>
         </li>
-        <li class="reel is-tbd">
-          <div class="frame"><p class="tbd mono"><span class="dot-slot no-static" data-dot-slot="video" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="video.soon">בקרוב</span></p></div>
+        <li class="reel" data-reel="midda-check">
+          <div class="frame">
+            <svg class="art" aria-hidden="true"><use href="#art-midda"/></svg>
+            <video playsinline muted loop preload="none" aria-label="מידה — האזהרה שתופסת טעות שרטוט" data-i18n-attr="aria-label:video.reels.4"></video>
+            <span class="progress" aria-hidden="true"></span>
+            <button type="button" class="play-btn dot-slot fit no-static" data-dot-slot="video" data-dot-handoff data-dot-scale="fit" aria-pressed="false" aria-label="נגן ריל">
+              <i class="dot-local"></i>
+              <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <p class="reel-title" data-i18n="video.reels.4">מידה — האזהרה שתופסת טעות שרטוט</p>
         </li>
       </ul>
     </div>
@@ -324,32 +363,42 @@
           <span class="link-arrow"><span><span data-i18n="work.visit.midda">לאתר מידה</span> <span class="visually-hidden" data-i18n="work.newTab">(נפתח בטאב חדש)</span></span><span class="arrow arrow-ext" aria-hidden="true">↗</span></span>
         </div>
       </a>
-      <a class="work-card reveal" id="work-boostcoach" href="https://fit.idone.co.il/#/landing" target="_blank" rel="noopener noreferrer" data-site="boostcoach" style="--delay:60ms">
+      <a class="work-card reveal" id="work-roomrush" href="{{base}}/work/room-rush/" style="--delay:60ms">
+        <div class="media surface-mist"><svg class="art" aria-hidden="true"><use href="#art-rush"/></svg></div>
+        <div class="work-text">
+          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.1.client">Room Rush · משחק אנדרואיד</span></p>
+          <h3 class="t-3" data-i18n="work.items.1.title">Room Rush</h3>
+          <p data-i18n="work.items.1.summary">משחק ריצה ששולטים בו עם הגוף, דרך המצלמה של הטלפון</p>
+          <ul class="tags"><li data-i18n="work.tags.app">אפליקציה</li><li data-i18n="work.tags.video">וידאו</li></ul>
+          <span class="link-arrow"><span data-i18n="work.visit.roomrush">לעמוד הפרויקט</span><span class="arrow" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="work-card reveal" id="work-boostcoach" href="https://fit.idone.co.il/#/landing" target="_blank" rel="noopener noreferrer" data-site="boostcoach" style="--delay:120ms">
         <div class="media surface-mist"><svg class="art" aria-hidden="true"><use href="#art-boost"/></svg></div>
         <div class="work-text">
-          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.1.client">BoostCoach · אפליקציית אנדרואיד</span></p>
-          <h3 class="t-3" data-i18n="work.items.1.title">BoostCoach</h3>
-          <p data-i18n="work.items.1.summary">אפליקציית כושר שסופרת חזרות במצלמה</p>
+          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.2.client">BoostCoach · אפליקציית אנדרואיד</span></p>
+          <h3 class="t-3" data-i18n="work.items.2.title">BoostCoach</h3>
+          <p data-i18n="work.items.2.summary">אפליקציית כושר שסופרת חזרות במצלמה</p>
           <ul class="tags"><li data-i18n="work.tags.app">אפליקציה</li></ul>
           <span class="link-arrow"><span><span data-i18n="work.visit.boostcoach">לאתר BoostCoach</span> <span class="visually-hidden" data-i18n="work.newTab">(נפתח בטאב חדש)</span></span><span class="arrow arrow-ext" aria-hidden="true">↗</span></span>
         </div>
       </a>
-      <article class="work-card reveal" id="work-leads" style="--delay:120ms">
+      <article class="work-card reveal" id="work-leads" style="--delay:180ms">
         <div class="media surface-mist"><svg class="art" aria-hidden="true"><use href="#art-flow"/></svg></div>
         <div class="work-text">
-          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.2.client">חברת שירותים</span></p>
-          <h3 class="t-3" data-i18n="work.items.2.title">אוטומציית לידים</h3>
-          <p data-i18n="work.items.2.summary">ליד מהאתר לאיש המכירות תוך שניות</p>
+          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.3.client">חברת שירותים</span></p>
+          <h3 class="t-3" data-i18n="work.items.3.title">אוטומציית לידים</h3>
+          <p data-i18n="work.items.3.summary">ליד מהאתר לאיש המכירות תוך שניות</p>
           <ul class="tags"><li data-i18n="work.tags.automation">אוטומציה</li></ul>
           <a class="quiet-link" href="#contact" data-i18n="work.similar">רוצים משהו דומה?</a>
         </div>
       </article>
-      <article class="work-card reveal" id="work-sign" style="--delay:180ms">
+      <article class="work-card reveal" id="work-sign" style="--delay:240ms">
         <div class="media surface-mist"><svg class="art" aria-hidden="true"><use href="#art-sign"/></svg></div>
         <div class="work-text">
-          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.3.client">AGN נדל"ן (נדל"ן ביוון)</span></p>
-          <h3 class="t-3" data-i18n="work.items.3.title">חתימות דיגיטליות</h3>
-          <p data-i18n="work.items.3.summary">חוזה לחתימה דיגיטלית בלחיצה אחת מה-CRM</p>
+          <p class="client mono"><span class="dot-slot no-static" data-dot-slot="work" data-dot-scale=".6" aria-hidden="true"><i class="dot-static"></i></span><span data-i18n="work.items.4.client">AGN נדל"ן (נדל"ן ביוון)</span></p>
+          <h3 class="t-3" data-i18n="work.items.4.title">חתימות דיגיטליות</h3>
+          <p data-i18n="work.items.4.summary">חוזה לחתימה דיגיטלית בלחיצה אחת מה-CRM</p>
           <ul class="tags"><li data-i18n="work.tags.automation">אוטומציה</li></ul>
           <a class="quiet-link" href="#contact" data-i18n="work.similar">רוצים משהו דומה?</a>
         </div>
