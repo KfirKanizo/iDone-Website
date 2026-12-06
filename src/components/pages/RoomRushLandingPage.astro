@@ -1,0 +1,295 @@
+---
+/**
+ * Room Rush landing page (/he/room-rush/, /en/room-rush/). A standalone document in the game's
+ * own look (no site header or footer), like the homepage. Copy: src/room-rush/dict.ts.
+ * Styles: src/room-rush/landing.css. Motion: src/room-rush/landing.ts.
+ * Storyboard: room-rush repo, docs/marketing/landing-site/STORYBOARD.md ("from the room to the track").
+ * Every scene is complete as plain stacked HTML; the script pins and scrubs it on desktop only.
+ */
+import '@/room-rush/landing.css';
+import { RR_DICT, PLAY_URL } from '@/room-rush/dict';
+import { LOCALES, DEFAULT_LOCALE, dirOf, localePath, otherLocale, type Locale } from '@/i18n';
+import { SITE } from '@/lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = RR_DICT[locale];
+const other = otherLocale(locale);
+const dir = dirOf(locale);
+const path = '/room-rush';
+const canonical = new URL(localePath(locale, path), SITE.url).href;
+const alternates = LOCALES.map((l) => ({ lang: l === 'he' ? 'he-IL' : 'en', href: new URL(localePath(l, path), SITE.url).href }));
+const xDefault = new URL(localePath(DEFAULT_LOCALE, path), SITE.url).href;
+const ogImage = new URL('/room-rush/room-3.webp', SITE.url).href;
+const privacyHref = localePath(locale, '/room-rush/privacy');
+const app = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Room Rush',
+  operatingSystem: 'Android',
+  applicationCategory: 'HealthApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'ILS' },
+  url: canonical,
+  installUrl: PLAY_URL,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+/* Read by landing.ts: copy that changes at runtime. */
+const config = {
+  locale,
+  lines: d.remote.lines,
+  moves: d.remote.moves,
+  motionOff: d.a11y.motionOff,
+  motionOn: d.a11y.motionOn,
+  sound: d.beat.sound,
+  soundStop: d.beat.soundStop,
+};
+---
+<!doctype html>
+<html lang={locale} dir={dir} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{d.meta.title}</title>
+    <meta name="description" content={d.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (<link rel="alternate" hreflang={a.lang} href={a.href} />))}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="icon" href="/work/logos/room-rush-512.webp" type="image/webp" />
+    <meta name="theme-color" content="#0B2530" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Room Rush" />
+    <meta property="og:title" content={d.meta.title} />
+    <meta property="og:description" content={d.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale === 'he' ? 'he_IL' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" />
+    <link rel="preload" as="image" href="/room-rush/room-1.webp" />
+    <script is:inline>
+      (function () {
+        var r = document.documentElement; r.classList.remove('no-js'); r.classList.add('js');
+        var m = null; try { m = localStorage.getItem('idone-motion'); } catch (e) {}
+        var low = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.connection && navigator.connection.saveData);
+        var reduced = m ? m === 'reduced' : (matchMedia('(prefers-reduced-motion: reduce)').matches || !!low);
+        r.setAttribute('data-motion', reduced ? 'reduced' : 'full');
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(app)} />
+  </head>
+  <body class="rr">
+    <a class="rr-skip" href="#main">{d.a11y.skip}</a>
+
+    <header class="rr-top">
+      <a class="rr-top__brand" href={localePath(locale, path)} aria-label="Room Rush">
+        <img src="/room-rush/wordmark.webp" alt="Room Rush" width="570" height="151" />
+      </a>
+      <nav class="rr-top__nav" aria-label="Room Rush">
+        <button class="rr-chip" type="button" data-motion-toggle aria-pressed="false">{d.a11y.motionOff}</button>
+        <a class="rr-chip" href={localePath(other, path)} hreflang={other} lang={other} aria-label={d.a11y.langAria}>{d.a11y.langSwitch}</a>
+        <a class="rr-btn rr-btn--sm" href={PLAY_URL} target="_blank" rel="noopener">{d.nav.play}</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- 1–4 · the room, the phone wakes, the dive into the TV, the rug becomes the track -->
+      <section class="rr-stage" id="room" data-scene="stage" aria-label={d.hero.title}>
+        <div class="rr-stage__pin" data-pin>
+          <div class="rr-world" data-world aria-hidden="true">
+            <img class="rr-world__img" src="/room-rush/room-1.webp" alt="" width="1376" height="768" />
+            <img class="rr-world__img rr-world__img--player" data-player src="/room-rush/room-2.webp" alt="" width="1376" height="768" />
+            <svg class="rr-world__skel" data-room-skel viewBox="0 0 1376 768" preserveAspectRatio="none"></svg>
+            <span class="rr-world__phone" data-phone></span>
+          </div>
+          <div class="rr-trackwrap" data-trackwrap aria-hidden="true"><canvas class="rr-canvas" data-track="stage"></canvas></div>
+          <div class="rr-stage__shade" aria-hidden="true"></div>
+
+          <div class="rr-beats">
+            <article class="rr-beat" data-beat="0">
+              <figure class="rr-beat__fig"><img src="/room-rush/room-1.webp" alt={d.a11y.roomAlt} width="1376" height="768" /></figure>
+              <div class="rr-beat__copy">
+                <p class="rr-eyebrow">{d.hero.eyebrow}</p>
+                <h1 class="rr-display">{d.hero.title}</h1>
+                <p class="rr-lead">{d.hero.sub}</p>
+                <a class="rr-btn" href={PLAY_URL} target="_blank" rel="noopener">{d.finale.cta}</a>
+              </div>
+            </article>
+            <article class="rr-beat" data-beat="1">
+              <figure class="rr-beat__fig"><img src="/room-rush/room-2.webp" alt={d.a11y.playerAlt} width="1376" height="768" loading="lazy" /></figure>
+              <div class="rr-beat__copy">
+                <h2 class="rr-title">{d.wake.title}</h2>
+                <p class="rr-lead">{d.wake.sub}</p>
+              </div>
+            </article>
+            <article class="rr-beat" data-beat="2">
+              <figure class="rr-beat__fig"><img src="/work/room-rush/run-city.webp" alt={d.a11y.trackAlt} loading="lazy" /></figure>
+              <div class="rr-beat__copy">
+                <h2 class="rr-title">{d.dive.title}</h2>
+                <p class="rr-lead">{d.dive.sub}</p>
+              </div>
+            </article>
+            <article class="rr-beat" data-beat="3">
+              <div class="rr-beat__copy">
+                <h2 class="rr-title">{d.lanes.title}</h2>
+                <p class="rr-lead">{d.lanes.sub}</p>
+              </div>
+            </article>
+          </div>
+          <p class="rr-scrollhint" aria-hidden="true">{d.hero.scroll}</p>
+        </div>
+      </section>
+
+      <!-- 5 · your body is the remote -->
+      <section class="rr-scene rr-remote" id="remote" data-scene="remote">
+        <div class="rr-remote__pin" data-pin>
+          <div class="rr-remote__view">
+            <canvas class="rr-canvas" data-track="remote" aria-hidden="true"></canvas>
+            <div class="rr-pip" role="img" aria-label={d.a11y.pipLabel}>
+              <canvas data-pip="remote"></canvas>
+              <span>{locale === 'he' ? 'מצלמה' : 'Camera'}</span>
+            </div>
+            <ul class="rr-moves" aria-hidden="true">
+              <li data-move="jump">{d.remote.moves.jump}</li>
+              <li data-move="squat">{d.remote.moves.squat}</li>
+              <li data-move="step">{d.remote.moves.step}</li>
+            </ul>
+          </div>
+          <div class="rr-remote__copy">
+            <p class="rr-eyebrow">{d.remote.label}</p>
+            <ol class="rr-lines">
+              {d.remote.lines.map((l, i) => (<li class="rr-title" data-line={i}>{l}</li>))}
+            </ol>
+            <p class="rr-note">{d.remote.note}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · on the beat -->
+      <section class="rr-scene rr-beatsec" id="beat" data-scene="beat">
+        <div class="rr-beatsec__pin" data-pin>
+          <div class="rr-beatsec__copy">
+            <p class="rr-eyebrow">{d.beat.label}</p>
+            <h2 class="rr-title">{d.beat.title}</h2>
+            <p class="rr-lead">{d.beat.sub}</p>
+            <button class="rr-chip rr-chip--sound" type="button" data-sound aria-pressed="false" hidden>
+              <span class="rr-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-sound-label>{d.beat.sound}</span>
+            </button>
+          </div>
+          <canvas class="rr-canvas rr-beatsec__canvas" data-track="beat" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <!-- 7 · a real workout -->
+      <section class="rr-scene rr-workout" id="workout" data-scene="workout">
+        <div class="rr-workout__pin" data-pin>
+          <header class="rr-workout__head">
+            <p class="rr-eyebrow">{d.workout.label}</p>
+            <h2 class="rr-title">{d.workout.title}</h2>
+          </header>
+          <div class="rr-hrow" data-hrow>
+            <article class="rr-panel">
+              <ol class="rr-programs">
+                {d.workout.programs.map((p) => (<li><strong>{p.name}</strong><span>{p.text}</span></li>))}
+              </ol>
+              <p class="rr-lead">{d.workout.levels}</p>
+            </article>
+            <figure class="rr-panel rr-panel--shot">
+              <img src="/work/room-rush/choose-workout.webp" alt={d.workout.chooseAlt} loading="lazy" />
+            </figure>
+            <figure class="rr-panel rr-panel--shot">
+              <img src="/work/room-rush/summary.webp" alt={d.workout.summaryAlt} loading="lazy" />
+            </figure>
+            <article class="rr-panel">
+              <h3 class="rr-sub">{d.workout.summaryTitle}</h3>
+              <ul class="rr-checks">{d.workout.summary.map((s) => (<li>{s}</li>))}</ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · worlds and runners -->
+      <section class="rr-scene rr-worlds" id="worlds" data-scene="worlds">
+        <div class="rr-worlds__pin" data-pin>
+          <div class="rr-worlds__copy">
+            <p class="rr-eyebrow">{d.worlds.label}</p>
+            <h2 class="rr-title">{d.worlds.title}</h2>
+            <p class="rr-lead">{d.worlds.sub}</p>
+          </div>
+          <div class="rr-worlds__shots">
+            <figure data-world-shot="city"><img src="/work/room-rush/run-city.webp" alt={d.worlds.cityAlt} loading="lazy" /><figcaption>{d.worlds.city}</figcaption></figure>
+            <figure data-world-shot="desert"><img src="/work/room-rush/run-desert.webp" alt={d.worlds.desertAlt} loading="lazy" /><figcaption>{d.worlds.desert}</figcaption></figure>
+          </div>
+          <ul class="rr-runners">
+            <li><img src="/room-rush/runner-richie.webp" alt="" loading="lazy" /><span>{d.worlds.runners[0]}</span></li>
+            <li><img src="/room-rush/runner-sprinter.webp" alt="" loading="lazy" /><span>{d.worlds.runners[1]}</span></li>
+            <li><img src="/room-rush/runner-astro.webp" alt="" loading="lazy" /><span>{d.worlds.runners[2]}</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 9 · the camera stays with you -->
+      <section class="rr-scene rr-privacy" id="privacy" data-scene="privacy">
+        <div class="rr-privacy__inner">
+          <div class="rr-phone reveal" aria-hidden="true">
+            <canvas data-pip="privacy"></canvas>
+            <svg class="rr-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2.5" fill="currentColor"/></svg>
+          </div>
+          <div class="rr-privacy__copy reveal">
+            <p class="rr-eyebrow">{d.privacy.label}</p>
+            <h2 class="rr-title">{d.privacy.title}</h2>
+            <p class="rr-lead">{d.privacy.sub}</p>
+            <a class="rr-link" href={privacyHref}>{d.privacy.link}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 · back in the room -->
+      <section class="rr-stage rr-finale" id="finale" data-scene="finale" aria-label={d.finale.title}>
+        <div class="rr-stage__pin" data-pin>
+          <div class="rr-world" data-world aria-hidden="true">
+            <img class="rr-world__img" src="/room-rush/room-3.webp" alt="" width="1376" height="768" loading="lazy" />
+          </div>
+          <div class="rr-trackwrap" data-trackwrap aria-hidden="true"><canvas class="rr-canvas" data-track="finale"></canvas></div>
+          <div class="rr-stage__shade" aria-hidden="true"></div>
+          <div class="rr-beats">
+            <article class="rr-beat rr-beat--final" data-beat="0">
+              <figure class="rr-beat__fig"><img src="/room-rush/room-3.webp" alt={d.a11y.afterAlt} width="1376" height="768" loading="lazy" /></figure>
+              <div class="rr-beat__copy">
+                <h2 class="rr-display">{d.finale.title}</h2>
+                <p class="rr-lead">{d.finale.sub}</p>
+                <div class="rr-cta">
+                  <a class="rr-btn rr-btn--lg" href={PLAY_URL} target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6L20.6 13c.5-.3.5-1 0-1.3L4.9 2.2c-.4-.2-.9.1-.9.6Z" fill="currentColor"/></svg>
+                    {d.finale.cta}
+                  </a>
+                  <figure class="rr-qr">
+                    <img src="/room-rush/qr-play.svg" alt={d.a11y.qrAlt} width="112" height="112" loading="lazy" />
+                    <figcaption>{d.finale.qr}</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rr-foot">
+      <img src="/room-rush/wordmark.webp" alt="Room Rush" width="570" height="151" loading="lazy" />
+      <p>© {new Date().getFullYear()} {d.footer.rights}</p>
+      <nav aria-label={d.nav.by}>
+        <a href={privacyHref}>{d.nav.privacy}</a>
+        <a href={localePath(locale, '/')}>{d.footer.home}</a>
+      </nav>
+    </footer>
+
+    <script type="application/json" id="rr-config" set:html={JSON.stringify(config)} />
+    <script src="../../room-rush/landing.ts"></script>
+  </body>
+</html>
